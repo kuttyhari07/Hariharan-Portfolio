@@ -110,7 +110,7 @@ export const projects: Project[] = [
       { value: 'Code', label: 'Programming Assessment' },
     ],
     github: 'https://github.com/kuttyhari07',
-    demo: '#',
+    demo: 'https://eval-tech-portal.vercel.app/',
     palette: { from: '#02182b', via: '#0052cc', to: '#030b14', accent: '#00d2ff' },
     motif: 'shield',
   },
