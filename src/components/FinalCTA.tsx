@@ -1,7 +1,8 @@
-import { useState, useRef, type FormEvent } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { useState, type FormEvent } from 'react';
+import { motion } from 'framer-motion';
 import { profile } from '../data/portfolio';
 import { useSmoothScroll } from '../hooks/smoothScroll';
+import { useReducedMotionPref } from '../hooks/useMedia';
 import { EASE, Magnetic, Particles } from './fx';
 import { SeriesMark } from './Poster';
 
@@ -13,12 +14,8 @@ type FormState = {
 };
 
 export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
-  const ref = useRef<HTMLElement>(null);
   const { scrollTo } = useSmoothScroll();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start 0.2'] });
-  const spacing = useTransform(scrollYProgress, [0, 1], ['0.6em', '0.02em']);
-  const blur = useTransform(scrollYProgress, [0, 1], ['blur(16px)', 'blur(0px)']);
-  const opacity = useTransform(scrollYProgress, [0.1, 0.9], [0, 1]);
+  const reduced = useReducedMotionPref();
 
   // Contact form state
   const [form, setForm] = useState<FormState>({ name: '', email: '', subject: '', message: '' });
@@ -71,7 +68,7 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
   ];
 
   return (
-    <section id="contact" ref={ref} className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-4 py-24 text-center">
+    <section id="contact" className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-4 pt-24 pb-8 text-center">
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_50%,rgba(0,210,255,0.14),transparent_70%)]" />
       <Particles count={36} color="0,210,255" />
 
@@ -85,8 +82,12 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
       </motion.p>
 
       <motion.h2
-        className="relative font-display leading-[0.85] text-bone"
-        style={{ fontSize: 'clamp(2.1rem, 11vw, 10rem)', letterSpacing: spacing, filter: blur, opacity }}
+        className="relative whitespace-nowrap font-display leading-[0.88] tracking-[0.03em] text-bone"
+        style={{ fontSize: 'clamp(1.75rem, 9.5vw, 9.5rem)' }}
+        initial={reduced ? false : { opacity: 0, scale: 1.06, filter: 'blur(12px)' }}
+        whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.95, ease: EASE }}
       >
         TO BE CONTINUED…
       </motion.h2>
@@ -269,7 +270,7 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
         </button>
       </div>
 
-      <footer className="absolute inset-x-0 bottom-0 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center">
+      <footer className="relative mt-16 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-center">
         <div className="mb-2 text-base">
           <SeriesMark />
         </div>
